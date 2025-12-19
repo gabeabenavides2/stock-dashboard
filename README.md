@@ -1,16 +1,80 @@
-# React + Vite
+# BenaFin – Stock Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based stock market dashboard that displays live market data using external APIs.  
+This project is built as a portfolio application to practice real-world frontend development patterns such as async data fetching, state management, component architecture, and working with third-party financial data.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+### Current
+- **Live Stock Quotes** – Fetches real-time price data using the Finnhub API
+- **Market Overview** – Displays market and sector proxies (e.g. SPY, XLK, XLF)
+- **Async Data Flow** – Uses `async/await`, loading states, and error handling
+- **Reusable Components** – Clean, modular React component structure
+- **Environment Variable Safety** – API keys managed via `.env`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Planned
+- Stock search by ticker symbol
+- Watchlist with `localStorage` persistence
+- Historical price charts (Alpha Vantage)
+- Improved UI styling and responsiveness
+- Error and empty-state UI enhancements
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🧱 Tech Stack
+
+- **Frontend:** React + Vite  
+- **Language:** JavaScript  
+- **APIs:**  
+  - Finnhub (live quotes)  
+  - Alpha Vantage (historical price data)  
+- **Tooling:** Git, GitHub  
+
+---
+
+## 📁 Project Structure
+
+```text
+src/
+├── api/
+│   ├── finnhub.js
+│   └── alphaVantage.js
+├── components/
+│   ├── StockCard.jsx
+│   └── NavBar.jsx
+├── pages/
+│   ├── Dashboard.jsx
+│   └── Watchlist.jsx
+├── App.jsx
+└── main.jsx
+
+
+## Getting Started
+- **Prerequisites:** 
+  -Node.js (v18+ recommended)
+  -npm
+
+- **Instillation:** 
+  git clone https://github.com/gabeabenavides2/stock-dashboard.git
+  cd stock-dashboard
+  npm install
+
+
+## Data Sources & Design Choices
+- **Live Prices:** Pulled from Finnhub’s quote endpoint for reliability and simplicity
+- **Sector Performance:** Represented using ETFs (SPY, XLK, XLF) as industry-standard proxies
+- **Historical Charts:** Alpha Vantage is used to avoid paid candle data limitations
+
+## Project Goals 
+-Build a realistic, production-style React application
+-Demonstrate understanding of async APIs and state-driven UI
+-Create a strong portfolio project suitable for internships and junior roles
+-Practice clean architecture and incremental development
+
+##Status 
+This project is actively under development. Features are added incrementally with a focus on correctness, clarity, and maintainability rather than premature optimization or polish.
+
+##License 
+This project is for educational and portfolio purposes.
