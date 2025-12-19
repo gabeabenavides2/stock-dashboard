@@ -49,23 +49,27 @@ src/
 │   └── Watchlist.jsx
 ├── App.jsx
 └── main.jsx
-
+```
+---
 
 ## Getting Started
 - **Prerequisites:** 
   -Node.js (v18+ recommended)
   -npm
 
-- **Instillation:** 
+- **Installation:** 
   git clone https://github.com/gabeabenavides2/stock-dashboard.git
   cd stock-dashboard
   npm install
 
+---
 
 ## Data Sources & Design Choices
 - **Live Prices:** Pulled from Finnhub’s quote endpoint for reliability and simplicity
 - **Sector Performance:** Represented using ETFs (SPY, XLK, XLF) as industry-standard proxies
 - **Historical Charts:** Alpha Vantage is used to avoid paid candle data limitations
+
+---
 
 ## Project Goals 
 -Build a realistic, production-style React application
@@ -73,8 +77,12 @@ src/
 -Create a strong portfolio project suitable for internships and junior roles
 -Practice clean architecture and incremental development
 
-##Status 
+---
+
+## Status 
 This project is actively under development. Features are added incrementally with a focus on correctness, clarity, and maintainability rather than premature optimization or polish.
 
-##License 
+---
+
+## License 
 This project is for educational and portfolio purposes.
