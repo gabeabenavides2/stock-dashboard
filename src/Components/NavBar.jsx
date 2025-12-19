@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { getStockPrice } from "../services /api";
+import { getQuote } from "../services/api";
 import { useEffect, useState } from "react";
 
 function NavBar() {
@@ -8,8 +8,8 @@ function NavBar() {
   useEffect (() => {
     async function loadprice() {
       try{
-        const stockPrice = await getStockPrice()
-        setPrice(stockPrice)
+        const stockPrice = await getQuote("AAPL")
+        setPrice(stockPrice.c)
       } catch (err){
         console.log(err)
       }
@@ -18,16 +18,16 @@ function NavBar() {
   }, [] )
 
   return (
-    <nav ClassName="NavBar">
-      <div ClassName="NavBar-logo">
+    <nav className="NavBar">
+      <div className="NavBar-logo">
         <Link to="/">BenaFin</Link>
       </div>
-      <div ClassName="NavBar-buttons">
+      <div className="NavBar-buttons">
         <Link to="/">DashBoard</Link>
         <Link to="/watchlist">Watch List</Link>
       </div>
       <p>
-        AAPL: {price !=null ? `$${price}` : "Loading..."}
+        AAPL: {price !==null ? `$${price}` : "Loading..."}
       </p>
     </nav>
   );
