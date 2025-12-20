@@ -1,108 +1,118 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { searchSymbols } from "../services/api";
 
-function SearchBar(){
-  const [dropdownOpen, setDropdownOpen] = useState(false)
-  const [recentTickers, setRecentTickers] = useState([])
+function SearchBar() {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [recentTickers, setRecentTickers] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(false);
-  const [results, setResults] = useState([])
-  const [mode, setMode] = useState("recent")
-  const [resultsLoading, setResultsLoading] = useState(false)
-  const [resultsError, setResultsError] = useState(null)
-  const containerRef = useRef(null)
+  const [results, setResults] = useState([]);
+  const [resultsLoading, setResultsLoading] = useState(false);
+  const containerRef = useRef(null);
+  const navigate = useNavigate();
 
-  function addRecentTicker(ticker){
-    const key = "recentTickers"
-    const existing = JSON.parse(localStorage.getItem(key)) || []
+  function addRecentTicker(ticker) {
+    const key = "recentTickers";
+    const existing = JSON.parse(localStorage.getItem(key)) || [];
 
-    const upper = ticker.trim().toUpperCase()
-    const updated = [upper, ...existing.filter(t => t !== upper)].slice(0, 8)
+    const upper = ticker.trim().toUpperCase();
+    const updated = [upper, ...existing.filter((t) => t !== upper)].slice(0, 8);
 
-    localStorage.setItem(key, JSON.stringify(updated))
-    return updated
+    localStorage.setItem(key, JSON.stringify(updated));
+    return updated;
   }
 
-  function getRecentTicker(){
-    const recent = JSON.parse(localStorage.getItem("recentTickers")) || []
-    return recent
+  function getRecentTicker() {
+    const recent = JSON.parse(localStorage.getItem("recentTickers")) || [];
+    return recent;
   }
 
-  const handleSearch = async(e) => {
+  const handleSearch = async (e) => {
     e.preventDefault();
-    const query = searchQuery.trim()
-    if(!query) return
-    if(loading) return
-    setLoading(true)
+    const query = searchQuery.trim();
+    if (!query) return;
+    if (loading) return;
+    setLoading(true);
     try {
-      const updated = addRecentTicker(query)
-      setRecentTickers(updated)
-      const matches = await searchSymbols(query)
-      setResults(matches)
-    } catch(err) {
-      console.error(err)
+      const updated = addRecentTicker(query);
+      setRecentTickers(updated);
+      const matches = await searchSymbols(query);
+      setResults(matches);
+    } catch (err) {
+      console.error(err);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-  setRecentTickers(getRecentTicker()) 
-  }, [])
+    setRecentTickers(getRecentTicker());
+  }, []);
 
   useEffect(() => {
-    function handleClickOutside(e){
+    function handleClickOutside(e) {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
-      setDropdownOpen(false)
+        setDropdownOpen(false);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside)
-    return() => document.removeEventListener("mousedown", handleClickOutside)
-  }, [])
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
-  function handlePickTicker(t){
-    setSearchQuery(t)
-    const updated = addRecentTicker(t)
-    setRecentTickers(updated)
-    setDropdownOpen(false)
+  function handlePickTicker(t) {
+    setSearchQuery(t);
+    const updated = addRecentTicker(t);
+    setRecentTickers(updated);
   }
 
-  useEffect(()=> {
-    const q = searchQuery.trim()
-    if(!q){
-      setResults([])
-      return
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!q) {
+      setResults([]);
+      return;
     }
 
-    setResultsLoading(true)
+    setResultsLoading(true);
 
     const timer = setTimeout(async () => {
       try {
-        const matches = await searchSymbols(q)
-        setResults(matches)
-      } catch {
-        console.error(err)
-        setResults([])
+        const matches = await searchSymbols(q);
+        setResults(matches);
+      } catch (err) {
+        console.error(err);
+        setResults([]);
       } finally {
-        setResultsLoading(false)
+        setResultsLoading(false);
       }
-    }, 300)
-    return () => clearTimeout(timer)
-  },[searchQuery])
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
+  function handlePickResult(r) {
+    setSearchQuery(r.symbol);
 
-  const showResults = searchQuery.trim().length > 0
+    const updated = addRecentTicker(r.symbol);
+    setRecentTickers(updated);
+    setDropdownOpen(false);
+    navigate(`/stock/${r.symbol}`);
+  }
 
-  return(
+  function clearRecentTickers() {
+    localStorage.removeItem("recentTickers");
+    setRecentTickers([]);
+  }
+
+  return (
     <div ref={containerRef} style={{ position: "relative" }}>
       <form onSubmit={handleSearch} className="search-form">
-        <input 
+        <input
           type="text"
           placeholder="search for stocks..."
           className="search-input"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          onFocus={()=> setDropdownOpen(true)}
+          onFocus={() => setDropdownOpen(true)}
         />
         <button type="submit" className="search-button">
           Search
@@ -111,15 +121,17 @@ function SearchBar(){
       {dropdownOpen && (
         <div className="dropdown">
           {searchQuery.trim() ? (
-            //results mode 
-            results.length > 0 ? (
+            //results mode
+            resultsLoading ? (
+              <div className="dropdown-empty"> Searching...</div>
+            ) : results.length > 0 ? (
               results.map((r) => (
                 <button
                   key={r.symbol}
                   type="button"
                   className="dropdown-item"
                   onClick={() => handlePickResult(r)}
-                > 
+                >
                   <strong>{r.symbol}</strong>
                   <div className="dropdown-sub">{r.description}</div>
                 </button>
@@ -127,10 +139,10 @@ function SearchBar(){
             ) : (
               <div className="dropdown-empty">No matches</div>
             )
-          ) : (
-            //recents mode 
-            recentTickers.length > 0 ? (
-              recentTickers.map((t) => (
+          ) : //recents mode
+          recentTickers.length > 0 ? (
+            <>
+              {recentTickers.map((t) => (
                 <button
                   key={t}
                   type="button"
@@ -139,15 +151,26 @@ function SearchBar(){
                 >
                   {t}
                 </button>
-              ))
-            ) : (
-              <div className="dropdown-empty">No recent searches</div>
-            )
+              ))}
+
+              <div className="dropdown_divider" />
+              <button
+                type="button"
+                className="dropdown-item drop-down-clear"
+                onClick={() => {
+                  clearRecentTickers();
+                }}
+              >
+                clear recent searches
+              </button>
+            </>
+          ) : (
+            <div className="dropdown-empty">No recent searches</div>
           )}
         </div>
       )}
     </div>
-  )
+  );
 }
 
-export default SearchBar
+export default SearchBar;
