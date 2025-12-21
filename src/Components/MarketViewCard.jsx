@@ -7,3 +7,5 @@ function MarketViewCard(){
     </div>
   );
 }
+
+export default MarketViewCard

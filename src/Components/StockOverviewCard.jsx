@@ -7,3 +7,5 @@ function StockOverviewCard(){
    </div>
   )
 }
+
+export default StockOverviewCard
