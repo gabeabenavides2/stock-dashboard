@@ -49,11 +49,11 @@ export async function getDailySeries(symbol) {
 
   const points = Object.entries(series).map(([date, ohlc]) => ({
     date,
-    //open: Number(ohlc["1. open"]),
-    //high: Number(ohlc["2. high"]),
-    //low: Number(ohlc["3. low"]),
+    open: Number(ohlc["1. open"]),
+    high: Number(ohlc["2. high"]),
+    low: Number(ohlc["3. low"]),
     close: Number(ohlc["4. close"]),
-    //volume: Number(ohlc["5. volume"]),
+    volume: Number(ohlc["5. volume"]),
   }))
 
   points.sort((a, b) => a.date.localeCompare(b.date))

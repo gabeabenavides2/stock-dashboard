@@ -1,6 +1,37 @@
 import { useState, useMemo } from "react"
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
 
+function PriceTooltip({ active, payload, label }) {
+  if (!active || !payload || payload.length === 0) return null
+
+  const p = payload[0].payload
+  const d = new Date(label + "T00:00:00")
+
+  const money = (n) =>
+    typeof n === "number" && !Number.isNaN(n) ? `$${n.toFixed(2)}` : "—"
+
+  return (
+    <div
+      style={{
+        background: "#111",
+        color: "#fff",
+        padding: "8px 10px",
+        borderRadius: 6,
+        fontSize: 12,
+      }}
+    >
+      <div style={{ fontWeight: "bold", marginBottom: 6 }}>
+        {d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+      </div>
+      <div>Open: {money(p.open)}</div>
+      <div>High: {money(p.high)}</div>
+      <div>Low: {money(p.low)}</div>
+      <div>Close: {money(p.close)}</div>
+      <div>Volume: {p.volume?.toLocaleString?.() ?? p.volume ?? "—"}</div>
+    </div>
+  )
+}
+
 
 
 function filterByRange(points, range){
@@ -50,9 +81,9 @@ function StockChart({ points }){
       <div style = {{ width: "min(800px, 95vw)", height: 300, margin: "0 auto"}}>
         <ResponsiveContainer width = "100%" height="100%">
           <LineChart data={filtered}>
-            <XAxis dataKey="date" hide />
+            <XAxis dataKey="date"  />
             <YAxis domain={["auto", "auto"]} />
-            <Tooltip />
+            <Tooltip content={<PriceTooltip />}/>
             <Line type="monotone" dataKey="close" dot={false}/>
           </LineChart>
         </ResponsiveContainer>
